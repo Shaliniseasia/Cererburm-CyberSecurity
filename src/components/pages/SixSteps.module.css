@@ -1,0 +1,471 @@
+.steps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background: linear-gradient(180deg, rgb(26 12 72 / 84%) 0%, rgb(13 9 38 / 95%) 70%);
+  counter-reset: step;
+}
+
+.steps > li {
+  display: flex;
+  flex-direction: column;
+  counter-increment: step;
+}
+
+.steps > li + li {
+  border-left: 1px solid rgb(255 255 255 / 12%);
+}
+
+/* --- The pictures. Tower and lines share one frame of 540 x 580 units, with the tower at 70, 150. --- */
+
+.picture {
+  --glow: rgb(134 64 255 / 52%);
+  position: relative;
+  aspect-ratio: 540 / 580;
+}
+
+.picture[data-step="3"],
+.picture[data-step="4"] {
+  --glow: rgb(255 79 196 / 26%);
+}
+
+.picture[data-step="5"],
+.picture[data-step="6"] {
+  --glow: rgb(143 255 8 / 32%);
+}
+
+.picture::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 2%;
+  aspect-ratio: 2.1;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+}
+
+.picture > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.picture > .tower,
+.picture > .plug {
+  position: absolute;
+  top: calc(150 / 580 * 100%);
+  left: calc(70 / 540 * 100%);
+  width: calc(400 / 540 * 100%);
+  height: auto;
+}
+
+/* 1.2 units of the tower, as in SixSteps.tsx: 140.6 of the picture's 395. */
+.picture > .plug {
+  transform: translateY(-35.6%);
+}
+
+.picture path {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+
+.dashed {
+  stroke: rgb(255 255 255 / 90%);
+  stroke-width: 1.25;
+}
+
+.picture .dashed path,
+.picture path.dashed {
+  stroke-dasharray: 4 4;
+}
+
+.picture path.dashed,
+.picture path.solid {
+  opacity: 0.45;
+}
+
+.solid {
+  stroke: rgb(255 255 255 / 62%);
+  stroke-width: 1.25;
+}
+
+.picture .paper {
+  fill: #ffffff;
+}
+
+.print {
+  stroke: #c3b6ea;
+  stroke-width: 3;
+}
+
+/* Ink lies on the paper, so these two are drawn in the paper's own units. */
+.picture .signature,
+.picture .check {
+  vector-effect: none;
+}
+
+.signature {
+  stroke: var(--violet);
+  stroke-width: 0.06;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.finding {
+  stroke: #f03fb4;
+  stroke-width: 3;
+}
+
+.check {
+  stroke: var(--violet);
+  stroke-width: 0.07;
+}
+
+.route {
+  stroke: #ff9be2;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 5;
+}
+
+.picture .found {
+  fill: rgb(255 107 208 / 24%);
+  stroke: var(--alarm);
+  stroke-width: 1.75;
+}
+
+/* Five thin layers add up to a soft edge. */
+.halo {
+  fill: rgb(255 79 196 / 15%);
+}
+
+.core {
+  fill: #ffffff;
+}
+
+.leader {
+  stroke: rgb(255 255 255 / 85%);
+  stroke-width: 1.25;
+}
+
+.pin {
+  fill: #ffffff;
+}
+
+.picture .slot {
+  fill: rgb(143 255 8 / 16%);
+  stroke: var(--lime);
+  stroke-width: 1.5;
+}
+
+.guides {
+  stroke: var(--lime);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 4;
+}
+
+.passed circle {
+  fill: var(--ink);
+}
+
+.passed path {
+  stroke: var(--lime);
+  stroke-width: 3;
+}
+
+/* --- Words --- */
+
+.text {
+  position: relative;
+  flex: 1;
+  margin-inline: 1.25rem;
+  padding: 1rem 0 1.75rem;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+}
+
+.text::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 1.75rem;
+  height: 3px;
+  background: #ffffff;
+}
+
+.steps > li:nth-child(n + 3) .text::before {
+  background: var(--alarm);
+}
+
+.steps > li:nth-child(n + 5) .text::before {
+  background: var(--lime);
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.375rem);
+  line-height: 1.2;
+}
+
+.title::before {
+  content: counter(step);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 12%);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+.copy {
+  margin-top: 0.75rem;
+  color: var(--on-dark-soft);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* --- Each picture plays once, from left to right. The last one is still before five seconds are up. --- */
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .scene:not([data-inview="true"], [data-inview="still"]) :is(.appear, .rise, .signature, .route, .found, .arrive, .leader, .pin, .check, .guides, .bounce, .passed) {
+    opacity: 0;
+  }
+
+  .scene:not([data-inview="true"], [data-inview="still"]) .plug {
+    opacity: 0;
+    transform: translateY(-62%);
+  }
+}
+
+.scene[data-inview="true"] {
+  --start: 0s;
+}
+
+.steps > li:nth-child(2) .scene {
+  --start: 0.5s;
+}
+
+.steps > li:nth-child(3) .scene {
+  --start: 1.1s;
+}
+
+.steps > li:nth-child(4) .scene {
+  --start: 1.7s;
+}
+
+.steps > li:nth-child(5) .scene {
+  --start: 2.5s;
+}
+
+.steps > li:nth-child(6) .scene {
+  --start: 3.2s;
+}
+
+.scene[data-inview="true"] :is(.appear, .route, .found, .pin, .passed) {
+  animation: appear 0.45s var(--start) both;
+}
+
+.scene[data-inview="true"] .rise {
+  animation: rise 0.5s calc(var(--start) + 0.1s) var(--ease) both;
+}
+
+.scene[data-inview="true"] :is(.signature, .check) {
+  stroke-dasharray: 1;
+  animation: write 0.6s calc(var(--start) + 0.45s) both;
+}
+
+.scene[data-inview="true"] .second {
+  animation-delay: calc(var(--start) + 0.8s);
+}
+
+.scene[data-inview="true"] .arrive {
+  animation: arrive 0.7s var(--start) linear both;
+}
+
+.scene[data-inview="true"] [data-step="3"] .found {
+  animation-delay: calc(var(--start) + 0.65s);
+}
+
+.scene[data-inview="true"] .plug {
+  animation: lower 0.8s var(--start) var(--ease) both;
+}
+
+.scene[data-inview="true"] .guides {
+  animation-delay: calc(var(--start) + 0.55s);
+}
+
+.scene[data-inview="true"] .bounce {
+  animation: bounce 1.2s var(--start) linear both;
+}
+
+.scene[data-inview="true"] .out {
+  animation-delay: calc(var(--start) + 0.6s);
+}
+
+.scene[data-inview="true"] .passed {
+  animation-delay: calc(var(--start) + 1.1s);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+@keyframes write {
+  from {
+    opacity: 1;
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Points along the two dotted curves, measured from where the probe ends up. */
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translate(-252px, -131px);
+  }
+
+  20% {
+    opacity: 1;
+    transform: translate(-207px, -168px);
+  }
+
+  40% {
+    transform: translate(-159px, -174px);
+  }
+
+  60% {
+    transform: translate(-108px, -147px);
+  }
+
+  80% {
+    transform: translate(-55px, -89px);
+  }
+}
+
+@keyframes bounce {
+  from {
+    opacity: 0;
+    transform: translate(-450px, 22px);
+  }
+
+  11% {
+    opacity: 1;
+    transform: translate(-405px, -15px);
+  }
+
+  22% {
+    transform: translate(-357px, -20px);
+  }
+
+  33% {
+    transform: translate(-306px, 6px);
+  }
+
+  44% {
+    transform: translate(-253px, 64px);
+  }
+
+  55% {
+    transform: translate(-198px, 153px);
+  }
+
+  66% {
+    transform: translate(-151px, 72px);
+  }
+
+  77% {
+    transform: translate(-102px, 19px);
+  }
+
+  88% {
+    transform: translate(-52px, -5px);
+  }
+}
+
+@keyframes lower {
+  from {
+    opacity: 0;
+    transform: translateY(-62%);
+  }
+}
+
+@media (max-width: 71.99rem) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .steps > li:nth-child(4) {
+    border-left: 0;
+  }
+
+  .steps > li:nth-child(n + 4) {
+    border-top: 1px solid rgb(255 255 255 / 12%);
+  }
+
+  .scene {
+    width: min(100%, 14rem);
+    margin-inline: auto;
+  }
+}
+
+/* On phones each step is one row, with its picture on the left, and plays when it scrolls into view. */
+@media (max-width: 43.99rem) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps > li {
+    display: grid;
+    grid-template-columns: 7.75rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .steps > li + li {
+    border-top: 1px solid rgb(255 255 255 / 12%);
+    border-left: 0;
+  }
+
+  .scene {
+    width: auto;
+    margin: 0;
+  }
+
+  .steps > li:nth-child(n) .scene {
+    --start: 0.1s;
+  }
+
+  .text {
+    margin: 0;
+    padding: 1.125rem 1.125rem 1.125rem 0.75rem;
+    border: 0;
+  }
+
+  .text::before {
+    content: none;
+  }
+
+  .copy {
+    margin-top: 0.5rem;
+  }
+}

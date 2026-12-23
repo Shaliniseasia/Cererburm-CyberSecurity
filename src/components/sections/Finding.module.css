@@ -1,0 +1,328 @@
+.section {
+  padding-block: var(--section);
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 3rem;
+}
+
+.title {
+  max-width: 12ch;
+  font-size: var(--text-h2);
+}
+
+.intro {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  max-width: 34rem;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.intro a {
+  margin-top: 0.75rem;
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 3rem 4rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding: clamp(1rem, 4.4vw, 4rem);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  color: #ffffff;
+  background:
+    radial-gradient(76% 120% at 104% 108%, var(--plum) 8%, transparent 76%),
+    linear-gradient(115deg, #3d06b8 0%, #5a10f5 38%, #4a06d2 100%);
+}
+
+/* Drawing lines that carry on from the edges of the report. */
+.stage::before,
+.stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: rgb(255 255 255 / 20%);
+}
+
+.stage::before {
+  inset: 0 auto 0 clamp(1rem, 4.4vw, 4rem);
+  width: 1px;
+}
+
+.stage::after {
+  inset: clamp(1rem, 4.4vw, 4rem) 0 auto;
+  height: 1px;
+}
+
+.reportWrap {
+  min-width: 0;
+}
+
+.report {
+  padding: clamp(1rem, 2.4vw, 2rem);
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 12px;
+  background: var(--abyss);
+  box-shadow: 0 32px 64px rgb(20 0 70 / 40%);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.eyebrow {
+  position: relative;
+  padding-left: 1rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  line-height: 1.43;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--lime);
+}
+
+.severity {
+  padding: 0.25rem 0.625rem;
+  border-radius: 6px;
+  background: rgb(255 107 208 / 16%);
+  color: #ff9be2;
+  font-size: 0.875rem;
+}
+
+.name {
+  margin-block: 1.25rem 1.5rem;
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
+  line-height: 1.2;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  text-align: left;
+}
+
+.table thead th {
+  padding: 0 0.75rem 0.625rem;
+  color: rgb(255 255 255 / 66%);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.table tbody tr {
+  border-top: 1px solid rgb(255 255 255 / 14%);
+}
+
+.table tbody th,
+.table td {
+  padding: 0.9375rem 0.75rem;
+  font-weight: 400;
+}
+
+.request {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.method {
+  color: rgb(255 255 255 / 62%);
+}
+
+.table mark {
+  margin-left: 1px;
+  padding: 0.125rem 0.3125rem;
+  border-radius: var(--radius-s);
+  background: rgb(255 255 255 / 18%);
+  color: #ffffff;
+}
+
+.answer {
+  display: inline-block;
+  min-width: 3rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid rgb(255 255 255 / 36%);
+  border-radius: var(--radius-s);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.table tr[data-tone="leak"] {
+  background: rgb(255 107 208 / 13%);
+}
+
+.table tr[data-tone="leak"] mark {
+  background: var(--alarm);
+  color: var(--ink);
+}
+
+.table tr[data-tone="leak"] .answer {
+  border-color: var(--alarm);
+  color: #ff9be2;
+}
+
+.table tr[data-tone="fixed"] mark,
+.table tr[data-tone="fixed"] .answer {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* In flow, so bigger text can push it down but never over the last row. */
+.closed {
+  position: relative;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: -1.5rem -1.5rem 0 auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.375rem;
+  border-radius: 10px;
+  background: var(--lime);
+  box-shadow: 0 18px 36px rgb(20 0 70 / 36%);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.notes {
+  display: grid;
+  align-content: center;
+  gap: 2.25rem;
+}
+
+.notes dd {
+  margin-top: 0.75rem;
+  font-size: 1.1875rem;
+  line-height: 1.36;
+  text-wrap: pretty;
+}
+
+/* The three requests replay in order as the report arrives. */
+@media (prefers-reduced-motion: no-preference) {
+  .reportWrap tbody tr,
+  .closed {
+    transition: opacity 0.5s, transform 0.6s var(--ease);
+  }
+
+  .reportWrap[data-inview="false"] tbody tr {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .reportWrap[data-inview="false"] .closed {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+
+  .reportWrap[data-inview="true"] tbody tr:nth-child(1) {
+    transition-delay: 0.1s;
+  }
+
+  .reportWrap[data-inview="true"] tbody tr:nth-child(2) {
+    transition-delay: 0.45s;
+  }
+
+  .reportWrap[data-inview="true"] tbody tr:nth-child(3) {
+    transition-delay: 1s;
+  }
+
+  .reportWrap[data-inview="true"] .closed {
+    transition-delay: 1.4s;
+  }
+}
+
+@media (max-width: 64rem) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .notes {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .notes dd {
+    font-size: 1.0625rem;
+  }
+
+  .closed {
+    margin-right: 1rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .head,
+  .notes {
+    grid-template-columns: 1fr;
+  }
+
+  .notes {
+    padding: 0 0.5rem 0.75rem;
+  }
+
+  .report {
+    padding-bottom: 2.25rem;
+  }
+
+  /* Each request becomes a small card. Roles are kept because the elements are unchanged. */
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table,
+  .table tbody,
+  .table tr {
+    display: block;
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.625rem 0.75rem;
+    padding: 0.875rem 0.75rem;
+  }
+
+  .table tbody th,
+  .table td {
+    padding: 0;
+  }
+
+  /* The address stays whole: its last digit is the finding. */
+  .table tbody th {
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
+
+  .path {
+    white-space: nowrap;
+  }
+}

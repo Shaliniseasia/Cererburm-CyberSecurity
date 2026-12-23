@@ -1,0 +1,60 @@
+.diff {
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 0.875rem;
+}
+
+.file {
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid rgb(255 255 255 / 12%);
+  background: rgb(255 255 255 / 5%);
+  color: rgb(255 255 255 / 70%);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.line code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.line mark {
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--radius-s);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: var(--ink);
+}
+
+.line[data-kind="before"] {
+  background: rgb(255 107 208 / 13%);
+}
+
+.line[data-kind="before"] mark {
+  background: var(--alarm);
+}
+
+.line[data-kind="after"] {
+  background: rgb(143 255 8 / 9%);
+}
+
+.line[data-kind="after"] mark {
+  background: var(--lime);
+}
+
+@media (max-width: 36rem) {
+  .line {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+}

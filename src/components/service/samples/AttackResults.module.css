@@ -1,0 +1,72 @@
+.tricks {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.tricks li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.625rem 1rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.tricks li[data-fixed="true"] {
+  margin-top: 0.25rem;
+  padding-top: 1.375rem;
+  border-top: 1px solid rgb(255 255 255 / 24%);
+}
+
+.name {
+  font-weight: 500;
+}
+
+.result {
+  color: rgb(255 255 255 / 76%);
+  font-variant-numeric: tabular-nums;
+}
+
+.tries {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.tries span {
+  aspect-ratio: 1;
+  border: 1px solid rgb(169 139 255 / 58%);
+  border-radius: 3px;
+}
+
+.tries span[data-worked="true"] {
+  border-color: var(--alarm);
+  background: var(--alarm);
+}
+
+li[data-fixed="true"] .tries span {
+  border-color: var(--lime);
+  background: var(--lime);
+}
+
+li[data-fixed="true"] .result {
+  color: var(--lime);
+}
+
+@media (max-width: 36rem) {
+  .tries {
+    gap: 0.1875rem;
+  }
+
+  .tries span {
+    border-radius: 2px;
+  }
+}
+
+/* Fills vanish in high-contrast mode, so tries that worked get a mark of their own there. */
+@media (forced-colors: active) {
+  .tries span[data-worked="true"] {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

@@ -1,0 +1,115 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.table thead th {
+  padding: 0 1rem 0.625rem 0;
+  color: rgb(255 255 255 / 68%);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.table tbody tr {
+  border-top: 1px solid rgb(255 255 255 / 14%);
+}
+
+.table tbody th,
+.table td {
+  padding: 0.8125rem 1rem 0.8125rem 0;
+  font-weight: 400;
+  vertical-align: top;
+}
+
+.table tbody tr:last-child > * {
+  padding-bottom: 0;
+}
+
+.table tbody th {
+  width: 45%;
+}
+
+.table tr > :last-child {
+  width: 6.25rem;
+  padding-right: 0;
+}
+
+.table strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.reference {
+  color: rgb(255 255 255 / 68%);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+}
+
+.table td {
+  color: var(--on-dark-soft);
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3125rem 0.625rem;
+  border: 1.5px solid transparent;
+  border-radius: 6px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.state[data-state="Ready"] {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+/* Dashed, like the missing documents in this service's drawing. */
+.state[data-state="Gap"] {
+  border: 1.5px dashed var(--alarm);
+  color: #ff9be2;
+}
+
+/* On phones each control becomes a small block. The elements stay a table, so the roles stay too. */
+@media (max-width: 36rem) {
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.25rem 1rem;
+    padding-block: 0.875rem;
+  }
+
+  .table tbody tr:last-child {
+    padding-bottom: 0;
+  }
+
+  .table tbody th,
+  .table td,
+  .table tr > :last-child {
+    width: auto;
+    padding: 0;
+  }
+
+  .table tr > :last-child {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}

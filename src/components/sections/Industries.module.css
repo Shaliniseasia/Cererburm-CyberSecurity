@@ -1,0 +1,179 @@
+.section {
+  padding-block: var(--section);
+}
+
+.title {
+  font-size: var(--text-h2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+  min-height: 33rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background: var(--night);
+}
+
+.card:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.card:nth-child(-n + 2) .picture {
+  width: min(100%, 25.5rem);
+}
+
+.light {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transition: transform 0.9s var(--ease);
+}
+
+/* Clips the leader line where the white panel begins. */
+.scene {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  margin: -0.75rem -0.75rem 0;
+  padding: 1rem 1.25rem;
+  overflow: hidden;
+}
+
+.picture {
+  width: min(100%, 23.5rem);
+  transition: transform 0.7s var(--ease);
+}
+
+.panel {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 11.25rem;
+  padding: 1.5rem;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.panel > div {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 1rem;
+}
+
+.name {
+  align-self: flex-start;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  background: rgb(97 0 255 / 8%);
+  color: var(--violet-dark);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  letter-spacing: -0.012em;
+}
+
+.name a {
+  text-decoration: none;
+}
+
+/* The whole card is the link's target area. */
+.name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.name a:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.card:has(a:focus-visible) {
+  outline: 3px solid var(--violet);
+  outline-offset: 3px;
+}
+
+.question {
+  margin-block: auto 0;
+  font-size: var(--text-h3);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
+}
+
+.arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--radius);
+  background: var(--violet);
+  color: #ffffff;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.card:hover .arrow {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.card:hover .picture {
+  transform: scale(1.04);
+}
+
+.card:hover .light {
+  transform: scale(1.12);
+}
+
+@media (max-width: 64rem) {
+  .card,
+  .card:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+
+  .card:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .card,
+  .card:nth-child(-n + 2) {
+    grid-column: auto;
+    min-height: 0;
+  }
+
+  .picture,
+  .card:nth-child(-n + 2) .picture {
+    width: min(80%, 16rem);
+  }
+
+  .panel {
+    min-height: 0;
+    padding: 1.25rem;
+  }
+
+  .question {
+    margin-top: 0;
+  }
+}

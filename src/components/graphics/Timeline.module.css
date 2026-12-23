@@ -1,0 +1,145 @@
+.chart {
+  position: relative;
+  padding-bottom: 1.75rem;
+}
+
+.chart p {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 0.5rem;
+  padding-left: 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.laneOld {
+  color: #cdbcff;
+}
+
+.laneNew {
+  margin-top: 1.375rem;
+  color: var(--lime);
+}
+
+.lane {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 1.25rem;
+}
+
+.lane + .lane {
+  margin-top: 0.75rem;
+}
+
+.chart[data-labels="false"] {
+  padding-block: 1.25rem 2rem;
+}
+
+/* The two years the proposal gives for moving over. */
+.window {
+  position: absolute;
+  inset-block: 0;
+  background: linear-gradient(180deg, transparent, rgb(143 255 8 / 16%));
+}
+
+.tick {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 0.625rem;
+  background: rgb(255 255 255 / 34%);
+}
+
+.tick:last-child {
+  margin-left: -1px;
+}
+
+.tick[data-event="true"] {
+  height: 100%;
+  background: rgb(255 255 255 / 34%);
+}
+
+/* Column widths follow the years: 2026, 2028, 2030, then 2035 against the right edge. */
+.events {
+  display: grid;
+  grid-template-columns: 2fr 2fr 2.5fr 2.5fr;
+  border-top: 1px solid rgb(255 255 255 / 34%);
+}
+
+.events li {
+  padding: 1.25rem 1.5rem 0.5rem 1.25rem;
+  border-left: 1px solid rgb(255 255 255 / 34%);
+}
+
+.events li:last-child {
+  padding-inline: 1.5rem 1.25rem;
+  border-right: 1px solid rgb(255 255 255 / 34%);
+  border-left: 0;
+  text-align: right;
+}
+
+.when {
+  font-size: clamp(1.625rem, 1.2rem + 1.2vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.026em;
+}
+
+.source {
+  display: inline-block;
+  margin-block: 0.875rem 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 12%);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.text {
+  color: var(--on-dark-soft);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@media (max-width: 61.99rem) {
+  .chart {
+    display: none;
+  }
+
+  .events {
+    grid-template-columns: 1fr;
+    border-top: 0;
+  }
+
+  .events li,
+  .events li:last-child {
+    position: relative;
+    padding: 0 0 2rem 1.75rem;
+    border: 0;
+    text-align: left;
+  }
+
+  /* The rail follows the same story: solid, then breaking up, then over. */
+  .events li::before {
+    content: "";
+    position: absolute;
+    inset: 0.5rem auto -0.5rem 0;
+    width: 4px;
+    background: #a98bff;
+  }
+
+  .events li:nth-child(3)::before {
+    background: repeating-linear-gradient(180deg, #a98bff 0 5px, transparent 5px 11px);
+  }
+
+  .events li:last-child::before {
+    bottom: auto;
+    width: 14px;
+    height: 4px;
+  }
+
+  .events li:last-child {
+    padding-bottom: 0;
+  }
+}

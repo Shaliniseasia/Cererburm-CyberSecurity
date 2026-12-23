@@ -1,0 +1,94 @@
+.section {
+  padding-block: var(--section);
+  background:
+    radial-gradient(48rem 30rem at 88% 0%, rgb(97 0 255 / 46%), transparent 74%),
+    radial-gradient(38rem 26rem at 4% 100%, rgb(70 24 190 / 42%), transparent 74%),
+    var(--abyss);
+  color: #ffffff;
+}
+
+.title {
+  font-size: var(--text-h2);
+}
+
+.rules {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(2.25rem, 4.4vw, 3.5rem);
+  border-block: 1px solid rgb(255 255 255 / 18%);
+}
+
+.rules > div {
+  padding: 2rem 1.75rem 2.25rem;
+}
+
+.rules > div:first-child {
+  padding-left: 0;
+}
+
+.rules > div:last-child {
+  padding-right: 0;
+}
+
+.rules > div + div {
+  border-left: 1px solid rgb(255 255 255 / 18%);
+}
+
+.art {
+  display: block;
+  height: 12.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.rules dt {
+  font-size: clamp(1.375rem, 1.2rem + 0.55vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+
+.rules dd {
+  margin-top: 0.75rem;
+  color: var(--on-dark-soft);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@media (max-width: 68rem) {
+  .rules {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rules > div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .rules > div:nth-child(even) {
+    padding-right: 0;
+  }
+
+  .rules > div:nth-child(n + 3) {
+    border-top: 1px solid rgb(255 255 255 / 18%);
+  }
+}
+
+@media (max-width: 40rem) {
+  .rules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rules > div:nth-child(n) {
+    padding-inline: 0;
+    border-left: 0;
+  }
+
+  .rules > div + div {
+    border-top: 1px solid rgb(255 255 255 / 18%);
+  }
+
+  .art {
+    height: 11rem;
+  }
+}

@@ -1,0 +1,98 @@
+.log li {
+  --marker: 0.875rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr) 3.75rem;
+  align-items: baseline;
+  gap: 2.75rem;
+  padding-bottom: 1.25rem;
+  line-height: 1.35;
+}
+
+.log li:last-child {
+  padding-bottom: 0;
+}
+
+.log li::before,
+.log li::after {
+  content: "";
+  position: absolute;
+  left: 4rem;
+}
+
+/* The night runs down the middle. */
+.log li::before {
+  top: 0.75rem;
+  bottom: -0.25rem;
+  width: 2px;
+  margin-left: calc(var(--marker) / 2 - 1px);
+  background: rgb(255 255 255 / 24%);
+}
+
+.log li:last-child::before {
+  content: none;
+}
+
+.log li::after {
+  top: 0.25rem;
+  width: var(--marker);
+  height: var(--marker);
+  border: 2px solid #ffffff;
+  border-radius: 3px;
+  background: var(--abyss);
+}
+
+.log li[data-who="Alert"]::after {
+  border-color: var(--alarm);
+  background: var(--alarm);
+}
+
+.log li[data-who="Us"]::after {
+  border-color: var(--lime);
+  background: var(--lime);
+}
+
+.time {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.9375rem;
+  letter-spacing: -0.01em;
+}
+
+.text {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.who {
+  margin-left: -1.75rem;
+  color: rgb(255 255 255 / 74%);
+  font-size: 0.9375rem;
+  text-align: right;
+}
+
+li[data-who="Alert"] .who {
+  color: #ff9be2;
+}
+
+li[data-who="Us"] .who {
+  color: var(--lime);
+}
+
+@media (max-width: 36rem) {
+  .log li {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 0.125rem 2.25rem;
+  }
+
+  .log li::before,
+  .log li::after {
+    left: 3.625rem;
+  }
+
+  .who {
+    grid-column: 2;
+    margin-left: 0;
+    text-align: left;
+  }
+}

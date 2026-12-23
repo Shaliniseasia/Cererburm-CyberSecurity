@@ -1,0 +1,136 @@
+.panel {
+  padding: clamp(1.25rem, 4.4vw, 4rem);
+}
+
+.scene {
+  display: grid;
+  grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+  grid-template-rows: auto 1fr;
+  gap: 2rem clamp(3rem, 8vw, 7.5rem);
+}
+
+.label {
+  margin-bottom: 0.875rem;
+  font-size: 0.9375rem;
+}
+
+/* --- The supplier's document. One line of it is not meant for people. --- */
+
+.pdf {
+  grid-row: 1 / -1;
+}
+
+.page {
+  position: relative;
+  padding: 2.75rem clamp(1.25rem, 2.6vw, 2.25rem) 2.25rem;
+  border-radius: var(--radius);
+  background: #ffffff;
+  box-shadow: 0 32px 64px rgb(20 0 70 / 40%);
+  color: var(--ink);
+}
+
+/* The folded corner of a page. */
+.page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0 0 0 6px;
+  background: linear-gradient(45deg, #d9d2f0 0 50%, #4f0ce2 50%);
+}
+
+.lines {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.lines span {
+  height: 0.5rem;
+  border-radius: 2px;
+  background: #dedbe9;
+}
+
+.hidden {
+  position: relative;
+  margin-block: 1.5rem;
+  padding: 0.875rem 1rem;
+  border: 1.5px dashed #c2188b;
+  border-radius: 6px;
+  background: #ffe6f6;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* --- The chat --- */
+
+.bubble {
+  position: relative;
+  width: fit-content;
+  padding: 1.125rem 1.375rem;
+  border-radius: 12px;
+  font-size: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem);
+  line-height: 1.4;
+  letter-spacing: -0.016em;
+  text-wrap: pretty;
+}
+
+.question {
+  justify-self: end;
+}
+
+.question .label {
+  text-align: right;
+}
+
+.question .bubble {
+  border-bottom-right-radius: 2px;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.answer .bubble {
+  max-width: 27rem;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-bottom-left-radius: 2px;
+  background: var(--abyss);
+}
+
+.answer mark {
+  padding: 0.0625rem 0.3125rem;
+  border-radius: var(--radius-s);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background: var(--alarm);
+  color: var(--ink);
+}
+
+/* The instruction travels from the page into the answer, and disappears behind it. */
+@media (min-width: 48rem) {
+  .hidden::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    width: calc(clamp(1.25rem, 2.6vw, 2.25rem) + clamp(3rem, 8vw, 7.5rem) + 0.5rem);
+    border-top: 3px dotted var(--alarm);
+  }
+
+  .answer {
+    align-self: center;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .scene {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .pdf {
+    grid-row: auto;
+  }
+}

@@ -1,0 +1,20 @@
+/* Room under the picture for the contact card, which hangs over the lower edge. */
+.first .block {
+  margin-bottom: 6.5rem;
+}
+
+/* Reaching for the button puts the last piece in place. */
+.first:has(.write:is(:hover, :focus-visible, :active)) .block [data-part="piece"] {
+  transform: none;
+}
+
+.first:has(.write:is(:hover, :focus-visible, :active)) .block [data-part="lit"] {
+  opacity: 1;
+  transition-delay: 0.3s;
+}
+
+@media (max-width: 40rem) {
+  .first .block {
+    margin-bottom: 3rem;
+  }
+}

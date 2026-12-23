@@ -1,0 +1,184 @@
+.section {
+  padding-block: var(--section);
+}
+
+.list {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+}
+
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 19rem minmax(0, 1fr) 13.5rem;
+  padding: 0.75rem;
+  transition: background-color 0.25s;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+
+.art {
+  position: relative;
+  min-height: 13.25rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: radial-gradient(90% 90% at 50% 100%, #35109a 0%, #150a3c 58%, var(--abyss) 100%);
+}
+
+/* Out of the flow, so every row is the same height whatever shape its drawing has. */
+.art svg {
+  position: absolute;
+  inset: 1.5rem;
+  width: calc(100% - 3rem);
+  height: calc(100% - 3rem);
+  transition: transform 0.6s var(--ease);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem 2.5rem;
+}
+
+.question {
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+
+.question a {
+  text-decoration: none;
+}
+
+.question a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.question a:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.row:has(a:focus-visible) {
+  outline: 3px solid var(--violet);
+  outline-offset: -3px;
+}
+
+.row:first-child:has(a:focus-visible) {
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+}
+
+.row:last-child:has(a:focus-visible) {
+  border-radius: 0 0 var(--radius-l) var(--radius-l);
+}
+
+.name {
+  margin-top: 0.875rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  background: rgb(97 0 255 / 8%);
+  color: var(--violet-dark);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.what {
+  max-width: 38rem;
+  margin-top: 0.875rem;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* What you hold first, on its own side of a hairline. */
+.first {
+  margin-block: 0.75rem;
+  padding: 0.5rem 0.75rem 4.5rem 1.5rem;
+  border-left: 1px solid var(--line);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* Clicks on the arrow go through to the link that covers the row. */
+.arrow {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius);
+  background: rgb(97 0 255 / 8%);
+  color: var(--violet);
+  pointer-events: none;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.row:hover {
+  background: #fbf9ff;
+}
+
+.row:hover .arrow {
+  background: var(--violet);
+  color: #ffffff;
+}
+
+.row:hover .art svg {
+  transform: translateY(-4px) scale(1.03);
+}
+
+@media (max-width: 64rem) {
+  .row {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+
+  .art {
+    grid-row: 1 / span 2;
+  }
+
+  .text {
+    padding: 1rem 1.5rem 0.5rem;
+  }
+
+  .first {
+    margin: 0;
+    padding: 0.5rem 5rem 1.25rem 1.5rem;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 43.99rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .art {
+    grid-row: auto;
+    min-height: 0;
+    height: 10.5rem;
+  }
+
+  .text {
+    padding: 1.25rem 0.75rem 0.5rem;
+  }
+
+  .first {
+    padding: 0.5rem 4rem 0.75rem 0.75rem;
+  }
+
+  .arrow {
+    right: 1.25rem;
+    bottom: 1.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}

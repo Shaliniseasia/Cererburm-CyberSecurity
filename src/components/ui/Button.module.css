@@ -1,0 +1,66 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  border-radius: var(--radius);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.m {
+  min-height: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  font-size: 1rem;
+}
+
+.l {
+  min-height: 3.375rem;
+  padding: 0.875rem 1.75rem;
+  font-size: 1.0625rem;
+}
+
+.lime {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.lime:hover {
+  background: #ffffff;
+}
+
+.violet {
+  background: var(--violet);
+  color: #ffffff;
+}
+
+.violet:hover {
+  background: var(--ink);
+}
+
+.ink {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.ink:hover {
+  background: var(--violet);
+}
+
+.arrow {
+  flex: none;
+  transition: transform 0.3s var(--ease);
+}
+
+.button:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* Fills vanish in Windows high-contrast mode, so the shape needs a real border there. */
+@media (forced-colors: active) {
+  .button {
+    border: 1px solid ButtonText;
+  }
+}

@@ -1,0 +1,127 @@
+.section {
+  padding-block: var(--section);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 9fr);
+  gap: 2.5rem clamp(2rem, 4vw, 3.75rem);
+}
+
+.head {
+  position: sticky;
+  top: 7rem;
+  align-self: start;
+}
+
+.title {
+  font-size: var(--text-h2);
+}
+
+.intro {
+  max-width: 24rem;
+  margin-top: 1.25rem;
+  color: var(--ink-soft);
+  font-size: 1.125rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.rows {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  align-items: center;
+  gap: 0.5rem 2rem;
+  padding: 0.75rem 2rem 0.75rem 0.75rem;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+
+.row dt {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1.75rem;
+  font-size: clamp(1.375rem, 1.2rem + 0.55vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+
+.row dd {
+  color: var(--ink-soft);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.art {
+  display: block;
+  height: 8.25rem;
+  padding: 0.75rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: radial-gradient(90% 90% at 50% 100%, #35109a 0%, #150a3c 58%, var(--abyss) 100%);
+}
+
+/* Our own part, on our own colour. */
+.row:first-child {
+  background:
+    radial-gradient(64% 150% at 104% 100%, var(--plum) 8%, transparent 78%),
+    linear-gradient(105deg, #4a06d2 0%, #5a10f5 48%, #4a06d2 100%);
+  color: #ffffff;
+}
+
+.row:first-child dt {
+  font-size: clamp(1.875rem, 1.45rem + 1.8vw, 2.625rem);
+}
+
+.row:first-child dd {
+  color: #ffffff;
+  font-size: 1.125rem;
+}
+
+.row:first-child .art {
+  height: 11rem;
+}
+
+/* Below this the four labels need the full width, or they run into the text beside them. */
+@media (max-width: 78rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .head {
+    position: static;
+  }
+}
+
+@media (max-width: 43.99rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.75rem 0.75rem 1.25rem;
+  }
+
+  .row dt {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.125rem;
+  }
+
+  .term,
+  .row dd {
+    padding-inline: 0.5rem;
+  }
+
+  .art,
+  .row:first-child .art {
+    height: 9.5rem;
+  }
+}

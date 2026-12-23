@@ -1,0 +1,61 @@
+.footer {
+  padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.2fr;
+  gap: 2.5rem 2rem;
+}
+
+.address {
+  margin-top: 1.5rem;
+  color: var(--ink-soft);
+  font-style: normal;
+}
+
+.links a {
+  display: inline-block;
+  padding-block: 0.375rem;
+  text-decoration: none;
+}
+
+.links a:hover,
+.legal a:hover {
+  color: var(--violet);
+  text-decoration: underline;
+}
+
+.legal {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+.legal a {
+  display: inline-block;
+  padding-block: 0.125rem;
+}
+
+@media (max-width: 47.99rem) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .company {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 27rem) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

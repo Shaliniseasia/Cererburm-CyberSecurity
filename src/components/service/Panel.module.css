@@ -1,0 +1,20 @@
+.panel {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.panel[data-tone="violet"] {
+  background:
+    radial-gradient(76% 120% at 104% 108%, var(--plum) 8%, transparent 76%),
+    linear-gradient(115deg, #3d06b8 0%, #5a10f5 38%, #4a06d2 100%);
+}
+
+.panel[data-tone="abyss"] {
+  background:
+    radial-gradient(44rem 26rem at 84% 0%, rgb(97 0 255 / 50%), transparent 74%),
+    radial-gradient(38rem 24rem at 4% 100%, rgb(70 24 190 / 42%), transparent 74%),
+    var(--abyss);
+}

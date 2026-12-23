@@ -1,0 +1,109 @@
+/* One scale for all four bars: 2026 on the left, 2046 on the right. The dashed line is the end of 2035. */
+.chart {
+  position: relative;
+}
+
+.limit {
+  margin-left: var(--limit);
+  padding: 0 0 0.875rem 0.75rem;
+  border-left: 1px dashed rgb(255 255 255 / 60%);
+  color: #ff9be2;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.items {
+  position: relative;
+  display: grid;
+  gap: 1.125rem;
+}
+
+.items::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 var(--limit);
+  border-left: 1px dashed rgb(255 255 255 / 60%);
+}
+
+.row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+/* The line stops for the words and carries on below them. */
+.row > * {
+  background: var(--abyss);
+}
+
+.row strong {
+  padding-right: 0.5rem;
+  font-weight: 500;
+}
+
+.row span {
+  color: rgb(255 255 255 / 70%);
+}
+
+.row span:last-child {
+  padding-left: 0.5rem;
+  text-align: right;
+}
+
+.bar {
+  position: relative;
+  width: 100%;
+  height: 0.875rem;
+  margin-block: 0.4375rem;
+}
+
+.track {
+  fill: rgb(255 255 255 / 9%);
+}
+
+.held {
+  fill: #8f6cff;
+}
+
+.exposed {
+  fill: var(--alarm);
+}
+
+li[data-state="safe"] .held {
+  fill: var(--lime);
+}
+
+.row .action {
+  padding-inline: 0.5rem 0;
+}
+
+li[data-state="exposed"] .action {
+  color: #ff9be2;
+}
+
+li[data-state="safe"] .action {
+  color: var(--lime);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .held,
+  .exposed {
+    animation: fill 0.9s var(--ease) backwards;
+  }
+
+  .exposed {
+    transform-box: fill-box;
+    animation-duration: 0.5s;
+    animation-delay: 0.8s;
+  }
+
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+  }
+}

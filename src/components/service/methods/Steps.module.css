@@ -1,0 +1,135 @@
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.steps[data-count="4"] {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.steps[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.steps > li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+}
+
+.steps > li + li {
+  border-left: 1px solid var(--line);
+}
+
+.art {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  height: 13.25rem;
+  padding: 0.75rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: radial-gradient(90% 90% at 50% 100%, #35109a 0%, #150a3c 58%, var(--abyss) 100%);
+}
+
+.steps[data-count="2"] .art {
+  height: clamp(13.25rem, 24vw, 19rem);
+  padding: 1.75rem;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.375rem 0.75rem 1rem;
+}
+
+.label {
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  background: rgb(97 0 255 / 8%);
+  color: var(--violet-dark);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.title {
+  margin-top: 0.875rem;
+  font-size: clamp(1.375rem, 1.2rem + 0.55vw, 1.5rem);
+  line-height: 1.2;
+}
+
+.copy {
+  margin-top: 0.625rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.items {
+  width: 100%;
+  margin-top: 1.125rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.items li {
+  position: relative;
+  padding: 0.75rem 0 0.75rem 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.items li::before {
+  content: "";
+  position: absolute;
+  top: 1.125rem;
+  left: 0.125rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: var(--violet);
+}
+
+@media (max-width: 68rem) {
+  .steps[data-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps[data-count="4"] > li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .steps[data-count="4"] > li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 55.99rem) {
+  .steps[data-count="3"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps[data-count="3"] > li + li {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}
+
+@media (max-width: 40rem) {
+  .steps[data-count] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps[data-count] > li + li {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .art {
+    height: 11.5rem;
+  }
+}

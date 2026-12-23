@@ -1,0 +1,109 @@
+.panel {
+  padding: clamp(1.5rem, 4.4vw, 4rem);
+}
+
+.week {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem clamp(0.75rem, 2vw, 1.75rem);
+}
+
+.days {
+  display: grid;
+  grid-auto-rows: 1fr;
+  color: var(--on-dark-soft);
+}
+
+.days li {
+  display: grid;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.windows {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: clamp(2px, 0.4vw, 6px);
+}
+
+.windows span {
+  height: clamp(1.75rem, 3.3vw, 2.625rem);
+  border: 1px solid rgb(169 139 255 / 42%);
+  border-radius: 3px;
+  background: rgb(134 84 255 / 10%);
+}
+
+.windows span[data-lit="true"] {
+  border-color: var(--lime);
+  background: var(--lime);
+}
+
+.windows span[data-alert="true"] {
+  border-color: var(--alarm);
+  background: var(--alarm);
+}
+
+.scale {
+  display: flex;
+  grid-column: 2;
+  justify-content: space-between;
+  color: var(--on-dark-soft);
+  font-size: 0.9375rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2.5rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(255 255 255 / 18%);
+  font-size: var(--text-h3);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.018em;
+}
+
+.legend li {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.legend li::before {
+  content: "";
+  position: absolute;
+  top: 0.1875rem;
+  left: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid #a98bff;
+  border-radius: 3px;
+  background: rgb(134 84 255 / 10%);
+}
+
+.legend li[data-lit="true"]::before {
+  border-color: var(--lime);
+  background: var(--lime);
+}
+
+/* An alert nobody reads. It blinks four times and then just stays there. */
+@media (prefers-reduced-motion: no-preference) {
+  .windows span[data-alert="true"] {
+    animation: blink 1.1s steps(2, jump-none) 4;
+  }
+
+  @keyframes blink {
+    from {
+      background: transparent;
+    }
+  }
+}
+
+@media (forced-colors: active) {
+  .windows span[data-lit="true"],
+  .windows span[data-alert="true"],
+  .legend li[data-lit="true"]::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

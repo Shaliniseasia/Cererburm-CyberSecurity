@@ -1,0 +1,5 @@
+/* Room for descenders inside the clipping mask, without changing the line spacing. */
+.line {
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}

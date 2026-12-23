@@ -1,0 +1,141 @@
+.section {
+  padding: 0 clamp(0.75rem, 1.7vw, 1.5rem);
+}
+
+.section[data-framed="true"] {
+  padding-top: clamp(0.75rem, 1.7vw, 1.5rem);
+}
+
+.banner {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  color: #ffffff;
+  background:
+    radial-gradient(64% 116% at 102% 96%, var(--plum) 12%, transparent 78%),
+    linear-gradient(105deg, #3a06b0 0%, #5a10f5 34%, #4a06d2 100%);
+}
+
+/* Centre lines, as on a drawing. */
+.banner::before,
+.banner::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background: rgb(255 255 255 / 18%);
+}
+
+.banner::before {
+  inset: 0 auto 0 50%;
+  width: 1px;
+}
+
+/* Right half only, so it never runs through the paragraph. */
+.banner::after {
+  inset: 50% 0 auto 50%;
+  height: 1px;
+}
+
+/* Two classes, so this width beats the shared container whichever file loads first. */
+.banner .inner {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 2rem;
+  width: min(100% - 2 * (var(--gutter) - clamp(0.75rem, 1.7vw, 1.5rem)), var(--container));
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+}
+
+.title {
+  max-width: 9ch;
+  font-size: clamp(2.75rem, 1.6rem + 4.4vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.034em;
+}
+
+.long {
+  max-width: 13ch;
+  font-size: clamp(2.25rem, 1.4rem + 3.4vw, 4rem);
+}
+
+.body {
+  max-width: 29rem;
+  margin-block: 1.75rem 2.25rem;
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.direct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin-top: 1.75rem;
+}
+
+.direct a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+.direct a:hover {
+  color: var(--lime);
+}
+
+/* Decorative. Its transparent corners overlap the contact links on phones, so it must never catch a tap. */
+.block {
+  --lift: 0.42;
+  position: relative;
+  pointer-events: none;
+  justify-self: end;
+  width: min(100%, 36rem);
+}
+
+.block img {
+  width: 100%;
+  height: auto;
+}
+
+.lit,
+.piece {
+  position: absolute;
+  inset: 0;
+}
+
+/* 34% of the picture's height is the way from the gap to just above the block. */
+.piece {
+  transform: translateY(calc(var(--lift) * -34%));
+}
+
+.lit {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.block[data-fitted="true"] .lit {
+  opacity: 1;
+}
+
+@media (max-width: 47.99rem) {
+  .banner .inner {
+    grid-template-columns: 1fr;
+    width: calc(100% - 2.5rem);
+  }
+
+  .block {
+    justify-self: center;
+    width: min(100%, 24rem);
+    margin-top: 1rem;
+  }
+
+  .banner::before,
+  .banner::after {
+    display: none;
+  }
+}

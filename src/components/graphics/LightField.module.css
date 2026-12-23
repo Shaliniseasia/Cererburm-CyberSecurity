@@ -1,0 +1,43 @@
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  isolation: isolate;
+  overflow: hidden;
+  background: #2c0384;
+}
+
+/* 128 x 121 pixels, inlined. It is all soft folds, so it scales up cleanly and needs no request. */
+.still {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/webp;base64,UklGRu4EAABXRUJQVlA4IOIEAACQIQCdASqAAHkAPk0ijEQioqEaO4VkKATEswBgS/uG++P84Gwf4biBcP/1nmG+Sfvf/W9mHqE5//qS///n/+eT6w97JWIC/MSlDNZrDLSYlxWd7bwRhpqiijYu3j1HaWVgO02PDLjl0hm3JsH7K6MVvLSozO6J6IFZ7QhEpbjjrqG5pqJ3DyqPI1BcobfPrF4tQp042IvXYJiyUXE5DdHrI+oIARrPt+DBPJizv1IPgO/2u3ZW0esYBWss/2KoXsxB2YXVTOFVlYh658VjpLZwGSM1g/MjoUPT3Mzli6oh7Gm2o+lIjFyOjTs3vQGXus3ns8p4ygaqWeUr9Mq41hg3cpfTeUz6+rFNS00UHjundsTDqUPQAP7/G3+kgZ7fjtPvk6XTp+9k7VlSZwNzvQN/VrdA/9vypXJsDOqjfqrIpP3zWbwpqr1hSFQv2iQuoD4QTwmvaDAihNThaKL4ht/h9Id4hfkcbGWs3k0vqv+0EFfboO1N81JyYxbGc7VuFHjDHCecpAJOYV+7z9BMfc7Lu/nucsKRun7aEA5fb4bX8vPZ5F2MkYAz+3bRzeupglC1L1OV1DEh16c0VhcxIIucBgQwERjVd5I1e2d98qgO+fedzxhPFKRP0QSrOPqmPDIQRlxDIP8XjjfVEH8rmWBP0NQU8ZM3/JbUpRWf+XecI40Aepj/MGC8PwWpZL85kGdH2/KIjfsw01I/EMxyEyct20aZBCAGr3FO17Omiu2PrBT4FHMlldQQDx3vSaEnILBDUZL6o5XTHAjUcoaic4bu1pzZhoZFL2bMftlOVDrwdRZpGDE5Uzvv0Z0WOvZcqQlZd+tGGKsi0IuD/OXhk1257b+wM3Nm4e3/uU2mZ1Eqy5ax3epoexZ8RnIJp7OYq7tmby6PHZk2xUAO+Xfl2PeV+dx7k47JXH/JmiL1/60fhiVIdROQsFmPg/tCyr7COntncbTNXB8NDgAS8WHUXD7hgnhJ3cXZ4wxK22qVkMZwMYQhvrl8Gh2r45qidVzypwJwb3K9rZiycRQq1RNbHkCjFeBuNB+HdJmmCIV6l6GPnj7mHzSlnxCSFUjl+K+cb7ZmcimgFK8EYUvaxaiejBxYLYgFmykXp71QAPbd/6dqDv7oOLHDmHnDTcKb/Ujt68LavWfh8vxP6RfaHmrwZu3o/OgBP79WHqp+SfSRzHf7G0k+mrBP/vaAu/uJPNQLZonZHlqOgxW6z6ad+N/6NupsLneyZwNMC9NaO/yRC+UgHYM4c36+lDNVASayzYFbCfP4zdbjhFOshTh1JYMpM45P++kEjTwVEa7Xgg/xkCaqJ79ZSxf7Px18QvJN5JkNaXb7YW5NIvPiw362dJSyYFEa4cEdlCwzF+kC2sxgjVoIfLOSnkDYBINPzveY0uNe0RQGI+Q29EfgyiltfQF0fDDtm7jYz9hboqMtzcYcStSVIVplXEBLBpZd7/+BYiPk6plnyaOxU00H/1WQQoFddTO2ynjjW7cmqepkW+gs/itO9+//Gy39VBN2DoXcOBpnq61eLsJUMe3+amY14YzwfyHdEVV7ciKx4DKDnyFJ7Smrhhw2bejvjhgxDSDaS51k/306cLISR4HjkdT0EzHzexBWA3FypoFf/LWpobJy0/O8crJeW9Nml5O82rN9eIfUcBQAAA==") 0 0 / 100% 100% no-repeat;
+}
+
+/* Blue on the left, magenta on the right. Changes hue only, never brightness. */
+.tint {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: color;
+  opacity: 0.75;
+  background: linear-gradient(96deg, #1a2cff 0%, #4a14ff 24%, #5a12ff 60%, #9a14ff 84%, #c01cff 100%);
+}
+
+/* Each hero darkens the folds where its own copy sits, so the text stays readable. */
+.shade {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 47.99rem) {
+  .still {
+    background-position: 62% 0;
+    background-size: auto 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .field {
+    display: none;
+  }
+}

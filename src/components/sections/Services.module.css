@@ -1,0 +1,99 @@
+.section {
+  padding-block: var(--section);
+  background: var(--mist);
+}
+
+.title {
+  font-size: var(--text-h2);
+}
+
+/* Four columns wide: four questions, then two, then one double-width. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+}
+
+.group[data-count="4"] {
+  grid-column: span 4;
+}
+
+.group:nth-child(3) {
+  border-left: 1px solid var(--line);
+}
+
+.groupTitle {
+  padding: 1.125rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  background: #faf7ff;
+  color: var(--violet);
+  font-size: 1.0625rem;
+  letter-spacing: -0.012em;
+}
+
+.group + .group .groupTitle {
+  border-top: 1px solid var(--line);
+}
+
+.items {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  flex: 1;
+}
+
+.item + .item {
+  border-left: 1px solid var(--line);
+}
+
+@media (max-width: 68rem) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .group[data-count] {
+    grid-column: 1 / -1;
+  }
+
+  .group:nth-child(3) {
+    border-left: 0;
+  }
+
+  .items {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .group:nth-child(3) .items {
+    grid-template-columns: 1fr;
+  }
+
+  .item:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .item:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 36rem) {
+  .items {
+    grid-template-columns: 1fr;
+  }
+
+  .item + .item {
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+}

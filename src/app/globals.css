@@ -1,0 +1,175 @@
+/* Design tokens. Values were measured on the reference site at 1440px and re-expressed in rem and clamp(). */
+:root {
+  --violet: #6100ff;
+  --violet-dark: #4b00c9;
+  --plum: #2b0046;
+  --lime: #8fff08;
+  --alarm: #ff6bd0;
+
+  --ink: #080808;
+  --ink-soft: #5a5c76;
+  --paper: #ffffff;
+  --mist: #f8f8f8;
+  --line: rgb(8 8 8 / 12%);
+
+  --night: #140d33;
+  --abyss: #0b0c1b;
+  --on-dark: #ffffff;
+  --on-dark-soft: rgb(255 255 255 / 80%);
+
+  --radius-s: 4px;
+  --radius: 8px;
+  --radius-l: 16px;
+
+  --container: 79.0625rem;
+  --gutter: clamp(1.25rem, 5.55vw, 5rem);
+  --section: clamp(4.5rem, 8.4vw, 7.5rem);
+
+  --text-h1: clamp(2.25rem, 1.3rem + 3.6vw, 3.625rem);
+  --text-h2: clamp(1.875rem, 1.45rem + 1.8vw, 2.625rem);
+  --text-h3: clamp(1.25rem, 1.14rem + 0.45vw, 1.375rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Keeps anchor targets and focused controls clear of the sticky navigation. */
+  scroll-padding-top: 6.5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  letter-spacing: -0.012em;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ol,
+ul,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.026em;
+  text-wrap: balance;
+}
+
+/* An empty marker, not `none`: Safari stops announcing lists that use `none`. */
+ol,
+ul {
+  list-style-type: "";
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+
+/* Two-tone ring: at least one of the two colours contrasts with any background on the page. */
+:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--violet-dark);
+  border-radius: var(--radius-s);
+}
+
+/* The main content takes focus after the skip link or a page change. It is not a control, so it needs no ring. */
+main:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.875rem 1.25rem;
+  border-radius: var(--radius);
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

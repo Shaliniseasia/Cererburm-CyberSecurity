@@ -1,0 +1,110 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  color: #ffffff;
+  background: var(--night);
+}
+
+/* The frame's top line, just above the headline. */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: calc(clamp(7.5rem, 12vw, 10.5rem) - 1.75rem);
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: 1px;
+  background: rgb(255 255 255 / 16%);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(7.5rem, 12vw, 10.5rem) clamp(3.5rem, 6vw, 5rem);
+  text-align: center;
+}
+
+/* Hairlines down both edges of the container, as in a technical drawing. */
+.inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-inline: 1px solid rgb(255 255 255 / 16%);
+}
+
+.title {
+  max-width: 20ch;
+  font-size: var(--text-h1);
+}
+
+.title span {
+  display: block;
+}
+
+.lead {
+  max-width: 39rem;
+  margin-block: 1.5rem 2rem;
+  font-size: var(--text-lead);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+@media (min-width: 48rem) {
+  /* A layer of its own from the start. Without it, small text is re-smoothed when the light field arrives behind it. */
+  .inner {
+    will-change: transform;
+  }
+
+  .title {
+    max-width: none;
+  }
+}
+
+/* The live light field fades in over its own first frame, so the handover is invisible. */
+.silk {
+  position: absolute;
+  inset: 0;
+  animation: arrive 0.9s ease-out;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Calms the folds behind the copy, so it stays readable wherever the light drifts. */
+.shade {
+  background:
+    radial-gradient(56rem 34rem at 50% 18rem, rgb(70 6 200 / 90%) 0%, rgb(66 5 190 / 74%) 45%, transparent 100%),
+    linear-gradient(180deg, rgb(59 4 171 / 8%) 50%, rgb(18 6 58 / 90%) 100%);
+}
+
+.toggle {
+  display: none;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.25rem;
+  margin: 1.5rem 0 0 auto;
+  padding: 0.375rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 34%);
+  border-radius: 6px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 0.875rem;
+}
+
+.toggle:hover {
+  background: rgb(255 255 255 / 12%);
+}
+
+/* The moving light field only runs on wider screens, so the switch does too. */
+@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
+  .toggle {
+    display: inline-flex;
+  }
+}

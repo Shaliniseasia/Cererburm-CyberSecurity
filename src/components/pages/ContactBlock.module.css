@@ -1,0 +1,47 @@
+.block {
+  position: relative;
+  width: min(100%, 34rem);
+  margin: 2.5rem auto 0;
+}
+
+.block img {
+  width: 100%;
+  height: auto;
+}
+
+.lit,
+.piece {
+  position: absolute;
+  inset: 0;
+}
+
+.lit {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* 34% of the picture's height is the way from the gap to just above the block. */
+.piece {
+  transform: translateY(-27%);
+  transition: transform 0.55s var(--ease);
+}
+
+.block[data-state="moved"] {
+  width: min(80%, 28rem);
+  margin-block: 0 4.5rem;
+}
+
+.block[data-state="moved"] .piece {
+  transform: translate(43%, 41%);
+}
+
+@media (max-width: 61.99rem) {
+  .block {
+    width: min(100%, 28rem);
+  }
+
+  .block[data-state="moved"] {
+    width: min(76%, 24rem);
+    margin: 0 0 1rem 4%;
+  }
+}

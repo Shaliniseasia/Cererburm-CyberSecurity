@@ -1,0 +1,203 @@
+.art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Hairlines stay one pixel wide at every size. */
+.art path {
+  vector-effect: non-scaling-stroke;
+}
+
+.glass path {
+  stroke: #a98bff;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.glass .top {
+  fill: #2b1470;
+}
+
+.glass .left {
+  fill: #150a3c;
+}
+
+.glass .right {
+  fill: #1d0e52;
+}
+
+.bright path {
+  stroke: #e6dcff;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.bright .top {
+  fill: #a98bff;
+}
+
+.bright .left {
+  fill: #5f34e0;
+}
+
+.bright .right {
+  fill: #7d52ff;
+}
+
+.lime path {
+  stroke: #d6ff9e;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.lime .top {
+  fill: #a4ff33;
+}
+
+.lime .left {
+  fill: #55a800;
+}
+
+.lime .right {
+  fill: #72d400;
+}
+
+/* Pink marks the part that is still open. */
+.pink path {
+  stroke: #ffc4ec;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.pink .top {
+  fill: #ff7cd6;
+}
+
+.pink .left {
+  fill: #a82a80;
+}
+
+.pink .right {
+  fill: #d64aa8;
+}
+
+.ghost path {
+  fill: rgb(134 84 255 / 10%);
+  stroke: #a98bff;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.code {
+  fill: #7f5cf0;
+  stroke: #7f5cf0;
+  stroke-width: 1;
+}
+
+.slot,
+.gap {
+  fill: rgb(143 255 8 / 9%);
+  stroke: var(--lime);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 3;
+}
+
+.guide {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.trail {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 6;
+}
+
+.dot {
+  fill: var(--lime);
+}
+
+.spill {
+  fill: rgb(143 255 8 / 70%);
+}
+
+.signal {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 1.25;
+}
+
+.tick {
+  fill: none;
+  stroke: #cdbcff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.tickLime {
+  fill: none;
+  stroke: var(--lime);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.trailTicks {
+  fill: none;
+  stroke: #cdbcff;
+  stroke-width: 1.5;
+}
+
+/* Shut off from the rest. */
+.fence path {
+  fill: rgb(143 255 8 / 9%);
+  stroke: var(--lime);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+/* Switches on a permissions board. */
+.socket {
+  fill: #0d0628;
+  stroke: #a98bff;
+  stroke-width: 1;
+}
+
+.knob {
+  fill: #a98bff;
+}
+
+.knobOn {
+  fill: var(--ink);
+}
+
+.walls {
+  fill: rgb(134 84 255 / 9%);
+  stroke: #cdbcff;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.fading {
+  fill: rgb(134 84 255 / 12%);
+  stroke: #a98bff;
+  stroke-width: 1.25;
+  stroke-dasharray: 3 3;
+}
+
+.sight {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.25;
+}
+
+.head {
+  fill: #2b1470;
+  stroke: #a98bff;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}

@@ -1,0 +1,209 @@
+.hero {
+  --line-light: rgb(255 255 255 / 20%);
+  --hang: 0rem;
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+  overflow-x: clip;
+  background: var(--night);
+  color: #ffffff;
+}
+
+.hero[data-overlap="true"] {
+  --hang: 5rem;
+  margin-bottom: var(--hang);
+}
+
+/* Darkest on the left, where the copy sits. */
+.shade {
+  background:
+    radial-gradient(58rem 42rem at 14% 44%, rgb(66 5 190 / 92%) 0%, rgb(60 5 180 / 72%) 46%, transparent 100%),
+    linear-gradient(180deg, rgb(59 4 171 / 8%) 50%, rgb(18 6 58 / 82%) 100%);
+}
+
+.inner {
+  position: relative;
+  padding-top: clamp(8.5rem, 12.5vw, 11rem);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.625rem;
+  margin-bottom: 1rem;
+  padding-block: 0.25rem;
+  text-decoration: none;
+}
+
+.back svg {
+  rotate: 180deg;
+  transition: transform 0.3s var(--ease);
+}
+
+.back:hover {
+  color: var(--lime);
+  text-decoration: underline;
+}
+
+.back:hover svg {
+  transform: translateX(4px);
+}
+
+.title {
+  font-size: var(--text-h1);
+}
+
+.below {
+  position: relative;
+  margin-top: clamp(1.5rem, 2.4vw, 2.25rem);
+}
+
+.lead {
+  max-width: 31rem;
+  margin-bottom: 2rem;
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.picture {
+  min-width: 0;
+}
+
+.picture > img {
+  width: 100%;
+  height: auto;
+}
+
+/* --- Copy beside the picture. The headline stands on a hairline, and the lead hangs from it. --- */
+
+.hero[data-layout="split"] .inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  column-gap: clamp(2rem, 4.8vw, 4.375rem);
+}
+
+.hero[data-layout="split"] .below {
+  flex: 1;
+  padding: 2rem 0 clamp(3.5rem, 6vw, 5.5rem) 1.75rem;
+}
+
+.hero[data-layout="split"] .below::before,
+.hero[data-layout="split"] .below::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  background: var(--line-light);
+}
+
+.hero[data-layout="split"] .below::before {
+  right: calc(-1 * clamp(2rem, 4.8vw, 4.375rem));
+  left: -50vw;
+  height: 1px;
+}
+
+.hero[data-layout="split"] .below::after {
+  bottom: 0;
+  left: 0;
+  width: 1px;
+}
+
+.hero[data-layout="split"] .picture {
+  align-self: center;
+}
+
+.hero[data-overlap="true"] .picture {
+  position: relative;
+  align-self: end;
+  margin-bottom: calc(-1 * var(--hang));
+}
+
+/* --- Copy above the picture, as on the homepage. --- */
+
+.hero[data-layout="stacked"] {
+  padding-bottom: clamp(3.5rem, 6vw, 5rem);
+}
+
+.hero[data-layout="stacked"]::before {
+  content: "";
+  position: absolute;
+  top: calc(clamp(8.5rem, 12.5vw, 11rem) - 1.75rem);
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: 1px;
+  background: rgb(255 255 255 / 16%);
+}
+
+.hero[data-layout="stacked"] .inner::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 clamp(-5rem, -6vw, -3.5rem);
+  z-index: -1;
+  border-inline: 1px solid rgb(255 255 255 / 16%);
+}
+
+.hero[data-layout="stacked"] .shade {
+  background:
+    radial-gradient(56rem 34rem at 50% 18rem, rgb(70 6 200 / 90%) 0%, rgb(66 5 190 / 74%) 45%, transparent 100%),
+    linear-gradient(180deg, rgb(59 4 171 / 8%) 50%, rgb(18 6 58 / 90%) 100%);
+}
+
+.hero[data-layout="stacked"] .copy {
+  align-items: center;
+  text-align: center;
+}
+
+.hero[data-layout="stacked"] .title {
+  max-width: 22ch;
+}
+
+.hero[data-layout="stacked"] .lead {
+  max-width: 39rem;
+}
+
+.hero[data-layout="stacked"] .picture {
+  margin-top: clamp(1rem, 2.5vw, 2rem);
+}
+
+@media (max-width: 61.99rem) {
+  .hero[data-layout="split"] .inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero[data-layout="split"] .below {
+    padding-bottom: 2.5rem;
+  }
+
+  .hero[data-layout="split"] .below::before {
+    right: -50vw;
+  }
+
+  .hero[data-layout="split"] .picture {
+    padding-bottom: clamp(3rem, 6vw, 4rem);
+  }
+
+  .hero[data-overlap="true"] .picture {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .hero {
+    --hang: 0rem;
+  }
+
+  .hero[data-overlap="true"] {
+    --hang: 3rem;
+  }
+
+  .hero[data-layout="split"] .below {
+    padding-left: 1.25rem;
+  }
+}
