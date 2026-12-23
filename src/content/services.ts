@@ -2,7 +2,7 @@
 export const services = {
   "quantum-security": {
     question: "Will our data still be secret in ten years?",
-    name: "Quantum security for BFSI",
+    name: "Quantum security for BFSI welrkjewj",
     shortName: "Quantum security for BFSI",
     what: "Find where your encryption relies on algorithms that are being retired, then move your most important data to quantum-resistant ones.",
     first: "Encryption inventory in about a week",

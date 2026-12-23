@@ -1,7 +1,7 @@
 /** Homepage copy, word for word from the supplied content document. */
 
 export const hero = {
-  title: ["Small gaps let attackers in.", "We find them first."],
+  title: ["Small gaps let attackers in. as.,dnfkjashd", "We find them first."],
   lead: "We test, review and watch software for companies trusted with money, health records and deliveries.",
   cta: "Book a scoping call",
 } as const;
