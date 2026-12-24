@@ -86,8 +86,8 @@
   color: var(--violet);
 }
 
-/* The current page is marked by more than colour. */
-.menu a[aria-current] {
+/* The current page is marked by more than colour. The line gives way to the focus ring, which is a shadow too. */
+.menu a[aria-current]:not(:focus-visible) {
   box-shadow: inset 0 -2px 0 var(--violet);
 }
 

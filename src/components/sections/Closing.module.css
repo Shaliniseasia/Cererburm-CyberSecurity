@@ -95,17 +95,37 @@
   pointer-events: none;
   justify-self: end;
   width: min(100%, 36rem);
+  perspective: 70rem;
 }
 
-.block img {
+.solid {
+  position: relative;
+  transform: rotateX(calc(var(--turn-y, 0) * -5deg)) rotateY(calc(var(--turn-x, 0) * 7deg));
+}
+
+/* Pink light shows where the gap is. It goes out as the piece comes down. */
+.solid::before {
+  content: "";
+  position: absolute;
+  inset: 30% 29% 33% 33%;
+  z-index: 1;
+  background: radial-gradient(closest-side, rgb(255 84 205 / 95%), rgb(255 84 205 / 40%) 48%, transparent);
+  opacity: calc(var(--lift) * 1.5);
+  mix-blend-mode: screen;
+}
+
+.solid img {
+  display: block;
   width: 100%;
   height: auto;
 }
 
-.lit,
-.piece {
+.solid .lit,
+.solid .glow,
+.solid .piece {
   position: absolute;
   inset: 0;
+  z-index: 2;
 }
 
 /* 34% of the picture's height is the way from the gap to just above the block. */
@@ -113,13 +133,51 @@
   transform: translateY(calc(var(--lift) * -34%));
 }
 
-.lit {
+.lit,
+.glow {
   opacity: 0;
-  transition: opacity 0.35s;
+  transition: opacity 0.4s;
+}
+
+/* Light runs out from the gap through the edges of the glass, and some of it stays. */
+@property --reach {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.glow {
+  --reach: 0%;
+  mask-image: radial-gradient(
+    circle at 53.6% 45%,
+    rgb(0 0 0 / 72%) calc(var(--reach) - 34%),
+    #000 calc(var(--reach) - 8%),
+    transparent var(--reach)
+  );
 }
 
 .block[data-fitted="true"] .lit {
   opacity: 1;
+}
+
+.block[data-fitted="true"] .glow {
+  --reach: 134%;
+  opacity: 1;
+  transition: --reach 1.3s cubic-bezier(0.2, 0.6, 0.4, 1);
+}
+
+.block[data-fitted="true"] .solid {
+  animation: settle 0.5s;
+}
+
+@keyframes settle {
+  25% {
+    translate: 0 1.1%;
+  }
+
+  60% {
+    translate: 0 -0.3%;
+  }
 }
 
 @media (max-width: 47.99rem) {

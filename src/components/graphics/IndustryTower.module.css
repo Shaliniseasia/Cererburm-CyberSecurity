@@ -1,0 +1,64 @@
+/*
+ * --filled comes from an ancestor: 0 leaves the gap open, 1 slides the lime part in.
+ * On the way in every step waits for the one before it, on the way out nothing waits.
+ */
+.tower {
+  --x: 0%;
+  --y: -36%;
+  position: relative;
+}
+
+.tower[data-from="right"] {
+  --x: 64%;
+  --y: 21.8%;
+}
+
+.tower[data-from="left"] {
+  --x: -64%;
+  --y: 21.8%;
+}
+
+.tower img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gap {
+  opacity: calc(1 - var(--filled, 1));
+  transition: opacity 0.18s calc(var(--filled, 1) * 0.78s);
+}
+
+.done,
+.flight {
+  position: absolute;
+  inset: 0;
+}
+
+.done {
+  opacity: var(--filled, 1);
+  transition: opacity 0.12s calc(var(--filled, 1) * 0.72s);
+}
+
+/* The part appears with its wrapper and disappears with its picture, once the finished tower shows it in place. */
+.flight {
+  opacity: var(--filled, 1);
+  transition: opacity 0.12s calc(var(--filled, 1) * 0.16s);
+}
+
+.flight img {
+  opacity: calc(1 - var(--filled, 1));
+  translate: calc((1 - var(--filled, 1)) * var(--x)) calc((1 - var(--filled, 1)) * var(--y));
+  transition:
+    translate calc(var(--filled, 1) * 0.58s) 0.14s cubic-bezier(0.45, 0, 0.7, 0.6),
+    opacity 0.14s calc(var(--filled, 1) * 0.84s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gap,
+  .done,
+  .flight,
+  .flight img {
+    transition: none;
+  }
+}

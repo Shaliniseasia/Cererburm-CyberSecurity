@@ -8,7 +8,7 @@
  */
 
 import { useEffect, useRef } from "react";
-import { motionAllowed } from "@/lib/motion";
+import { arrival, motionAllowed } from "@/lib/motion";
 import styles from "./SplitText.module.css";
 
 type Props = { text: string; id?: string; className?: string };
@@ -39,7 +39,7 @@ export function SplitText({ text, id, className = "" }: Props) {
           play.disconnect();
           gsap.to(split.lines, { yPercent: 0, duration: 0.9, ease: "power3.out", stagger: 0.09, onComplete: () => split.revert() });
         },
-        { rootMargin: "0px 0px -12% 0px" },
+        { rootMargin: arrival("-12%") },
       );
       play.observe(element);
       restore = () => {

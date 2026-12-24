@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { RouteFocus } from "@/components/layout/RouteFocus";
 import { site } from "@/content/site";
+import { socialImage } from "@/lib/metadata";
 import "./globals.css";
 
 /* Both fonts are downloaded at build time and served from this site. */
@@ -16,8 +17,8 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   alternates: { canonical: "/" },
-  openGraph: { type: "website", url: "/", siteName: site.name, title: site.title, description: site.description, locale: "en_IN" },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description },
+  openGraph: { type: "website", url: "/", siteName: site.name, title: site.title, description: site.description, locale: "en_IN", images: [socialImage] },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description, images: [socialImage] },
   formatDetection: { telephone: false },
 };
 

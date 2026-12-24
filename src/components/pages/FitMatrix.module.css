@@ -100,8 +100,12 @@
   overflow: hidden;
 }
 
-/* While the table scrolls sideways, the service names stay put. */
+/* While the table scrolls sideways, the service names stay put. The padding keeps a focused link from ending up behind them. */
 @media (max-width: 71rem) {
+  .scroll {
+    scroll-padding-left: 17.5rem;
+  }
+
   .table tr > :first-child {
     position: sticky;
     left: 0;
@@ -117,6 +121,10 @@
 @media (max-width: 47.99rem) {
   .head {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .scroll {
+    scroll-padding-left: 9.75rem;
   }
 
   .table {

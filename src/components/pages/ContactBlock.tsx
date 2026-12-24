@@ -8,7 +8,7 @@ const sizes = "(min-width: 62rem) 36rem, (min-width: 36rem) 28rem, 88vw";
 
 /**
  * The block with its last piece out. "waiting" holds the piece above its place, and the page lowers it
- * when someone reaches for the button. "moved" leaves it on the floor beside the block.
+ * when someone reaches for the email address or the phone number. "moved" leaves it on the floor beside the block.
  * All three pictures share a camera, so with no offset the piece fits exactly.
  */
 export function ContactBlock({ state, className = "" }: { state: "waiting" | "moved"; className?: string }) {

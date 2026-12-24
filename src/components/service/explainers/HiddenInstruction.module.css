@@ -100,6 +100,7 @@
 }
 
 .answer mark {
+  margin-right: 0.125em;
   padding: 0.0625rem 0.3125rem;
   border-radius: var(--radius-s);
   -webkit-box-decoration-break: clone;
