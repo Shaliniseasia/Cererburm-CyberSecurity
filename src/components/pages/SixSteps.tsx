@@ -168,7 +168,7 @@ export function SixSteps() {
         const { plugged = false, hanging = false, behind, front } = scenes[index];
         return (
           <li key={step.title}>
-            <InView always className={styles.scene} margin="0px 0px -12% 0px">
+            <InView always className={styles.scene} bottom="-12%">
               <div className={styles.picture} data-step={index + 1} aria-hidden="true">
                 <svg viewBox="-70 -150 540 580">{behind}</svg>
                 <Image src={plugged ? closed : open} alt="" sizes={sizes} loading="eager" className={styles.tower} />

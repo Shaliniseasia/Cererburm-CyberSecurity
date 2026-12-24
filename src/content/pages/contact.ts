@@ -2,7 +2,7 @@
 export const contactPage = {
   title: "Contact",
   description: "Book a free scoping call with Cerebrum Infotech. Write to us or call, and say what you would like looked at, who is asking for it and by when.",
-  hero: { title: "Tell us what worries you", lead: "The first call is free and takes about 30 minutes. A written scope and a fixed quote follow.", cta: "Write to us" },
+  hero: { title: "Tell us what worries you", lead: "The first call is free and takes about 30 minutes. A written scope and a fixed quote follow." },
   details: {
     email: "Email",
     phone: "Phone",

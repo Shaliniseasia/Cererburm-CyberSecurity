@@ -3,12 +3,12 @@
   margin-bottom: 6.5rem;
 }
 
-/* Reaching for the button puts the last piece in place. */
-.first:has(.write:is(:hover, :focus-visible, :active)) .block [data-part="piece"] {
+/* Reaching for the email address or the phone number puts the last piece in place. */
+.first:has(a:is(:hover, :focus-visible, :active)) .block [data-part="piece"] {
   transform: none;
 }
 
-.first:has(.write:is(:hover, :focus-visible, :active)) .block [data-part="lit"] {
+.first:has(a:is(:hover, :focus-visible, :active)) .block [data-part="lit"] {
   opacity: 1;
   transition-delay: 0.3s;
 }

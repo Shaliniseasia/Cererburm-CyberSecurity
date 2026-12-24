@@ -1,110 +1,95 @@
 .hero {
+  /* Height of the opening scene. The climb panel starts where it ends. */
+  --scene: clamp(40rem, 100svh - 5.5rem, 54rem);
   position: relative;
   isolation: isolate;
   overflow: clip;
   color: #ffffff;
-  background: var(--night);
+  background:
+    radial-gradient(50rem 36rem at 80% 25rem, rgb(97 0 255 / 88%) 0%, rgb(82 8 214 / 50%) 44%, transparent 100%),
+    radial-gradient(30rem 26rem at 104% 12rem, rgb(158 16 214 / 46%) 0%, transparent 100%),
+    radial-gradient(46rem 30rem at 0% 0%, rgb(38 50 230 / 34%) 0%, transparent 100%),
+    var(--sky);
 }
 
-/* The frame's top line, just above the headline. */
-.hero::before {
-  content: "";
-  position: absolute;
-  top: calc(clamp(7.5rem, 12vw, 10.5rem) - 1.75rem);
-  right: 0;
-  left: 0;
-  z-index: -1;
-  height: 1px;
-  background: rgb(255 255 255 / 16%);
-}
-
-.inner {
+.copy {
   position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  padding-block: clamp(7.5rem, 12vw, 10.5rem) clamp(3.5rem, 6vw, 5rem);
-  text-align: center;
-}
-
-/* Hairlines down both edges of the container, as in a technical drawing. */
-.inner::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-inline: 1px solid rgb(255 255 255 / 16%);
+  align-items: flex-start;
+  justify-content: center;
+  min-height: var(--scene);
+  padding-block: 6.5rem 5rem;
 }
 
 .title {
-  max-width: 20ch;
-  font-size: var(--text-h1);
+  font-size: clamp(2.625rem, 1.1rem + 4.6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.036em;
 }
 
 .title span {
   display: block;
+  max-width: 8.2em;
 }
 
 .lead {
-  max-width: 39rem;
-  margin-block: 1.5rem 2rem;
+  max-width: 29rem;
+  margin-block: 1.75rem 2.25rem;
   font-size: var(--text-lead);
-  line-height: 1.4;
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
-@media (min-width: 48rem) {
-  /* A layer of its own from the start. Without it, small text is re-smoothed when the light field arrives behind it. */
-  .inner {
-    will-change: transform;
-  }
-
-  .title {
-    max-width: none;
-  }
-}
-
-/* The live light field fades in over its own first frame, so the handover is invisible. */
-.silk {
+/* The city stands behind the copy and carries on behind the climb, where it sinks into the dark. */
+.field {
   position: absolute;
-  inset: 0;
-  animation: arrive 0.9s ease-out;
+  inset: 0 0 auto;
+  z-index: -1;
+  width: 100%;
+  height: calc(var(--scene) + 16rem);
+  mask-image: linear-gradient(180deg, #000 calc(100% - 26rem), transparent);
 }
 
-@keyframes arrive {
-  from {
-    opacity: 0;
+.climb {
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+}
+
+@media (max-width: 61.99rem) {
+  .hero {
+    background:
+      radial-gradient(26rem 24rem at 90% 34rem, rgb(97 0 255 / 85%) 0%, rgb(82 8 214 / 44%) 46%, transparent 100%),
+      radial-gradient(24rem 20rem at 0% 0%, rgb(38 50 230 / 34%) 0%, transparent 100%),
+      var(--sky);
+  }
+
+  .copy {
+    min-height: 0;
+    padding-block: 7rem 0;
+  }
+
+  .lead {
+    margin-block: 1.25rem 1.75rem;
+  }
+
+  /* Where there is no room beside the copy, the city follows it. */
+  .field {
+    position: relative;
+    inset: auto;
+    display: block;
+    height: clamp(21rem, 54vw, 30rem);
+    margin-top: -1.5rem;
+    mask-image: linear-gradient(180deg, #000 74%, transparent);
+  }
+
+  .climb {
+    margin-top: -4rem;
   }
 }
 
-/* Calms the folds behind the copy, so it stays readable wherever the light drifts. */
-.shade {
-  background:
-    radial-gradient(56rem 34rem at 50% 18rem, rgb(70 6 200 / 90%) 0%, rgb(66 5 190 / 74%) 45%, transparent 100%),
-    linear-gradient(180deg, rgb(59 4 171 / 8%) 50%, rgb(18 6 58 / 90%) 100%);
-}
-
-.toggle {
-  display: none;
-  align-items: center;
-  gap: 0.625rem;
-  min-height: 2.25rem;
-  margin: 1.5rem 0 0 auto;
-  padding: 0.375rem 0.75rem;
-  border: 1px solid rgb(255 255 255 / 34%);
-  border-radius: 6px;
-  background: transparent;
-  color: #ffffff;
-  font-size: 0.875rem;
-}
-
-.toggle:hover {
-  background: rgb(255 255 255 / 12%);
-}
-
-/* The moving light field only runs on wider screens, so the switch does too. */
-@media (min-width: 48rem) and (prefers-reduced-motion: no-preference) {
-  .toggle {
-    display: inline-flex;
+@media (forced-colors: active) {
+  .field {
+    display: none;
   }
 }

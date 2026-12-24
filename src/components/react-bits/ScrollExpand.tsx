@@ -7,7 +7,7 @@
  */
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { motionAllowed } from "@/lib/motion";
+import { motionAllowed, sinceLast } from "@/lib/motion";
 import styles from "./ScrollExpand.module.css";
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -39,6 +39,7 @@ export function ScrollExpand({ children, startInset = 4.5, startRadius = 28, smo
     let current = 1;
     let target = 1;
     let near = false;
+    let last = 0;
 
     const apply = (progress: number) => {
       const rest = 1 - smoothstep(progress);
@@ -51,10 +52,11 @@ export function ScrollExpand({ children, startInset = 4.5, startRadius = 28, smo
       return clamp((window.innerHeight - top) / (window.innerHeight * 0.8), 0, 1);
     };
 
-    const tick = () => {
-      current += (target - current) * (1 - Math.exp(-1 / (60 * smoothing)));
+    const tick = (now: number) => {
+      current += (target - current) * (1 - Math.exp(-sinceLast(now, last) / smoothing));
       if (Math.abs(target - current) < 0.0008) current = target;
       apply(current);
+      last = current === target ? 0 : now;
       raf = current === target ? 0 : requestAnimationFrame(tick);
     };
 

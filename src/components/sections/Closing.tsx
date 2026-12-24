@@ -24,7 +24,7 @@ export function Closing({ id, title = shared.closing.title, direct = false, fram
           <div className={styles.copy}>
             <SplitText id={`${id}-title`} text={title} className={title.length > 28 ? `${styles.title} ${styles.long}` : styles.title} />
             <p className={styles.body}>{shared.closing.text}</p>
-            <Button href={routes.contact} tone="lime" size="l">
+            <Button href={routes.contact} tone="lime" size="l" data-closes-gap>
               {shared.bookCall}
             </Button>
             {direct ? (

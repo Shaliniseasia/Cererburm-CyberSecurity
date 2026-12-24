@@ -9,14 +9,14 @@ type Props = {
   lead: string;
   back?: { href: string; label: string };
   action?: ReactNode;
-  /** "split" puts the picture beside the copy, "stacked" puts it underneath, as on the homepage. */
+  /** "split" puts the picture beside the copy, "stacked" puts it underneath. */
   layout?: "split" | "stacked";
   /** Lets the picture hang over the lower edge, onto the section below. */
   overlap?: boolean;
   children?: ReactNode;
 };
 
-/** The first screen of every inner page: the homepage's light, its hairlines and one picture. */
+/** The first screen of every inner page: folds of light, hairlines and one picture. */
 export function PageHero({ title, lead, back, action, layout = "split", overlap = false, children }: Props) {
   return (
     <div className={styles.hero} data-layout={layout} data-overlap={overlap}>

@@ -1,45 +1,67 @@
 .chart {
   position: relative;
-  padding-bottom: 1.75rem;
 }
 
-.chart p {
+.picture {
   position: relative;
-  z-index: 1;
-  margin-bottom: 0.5rem;
-  padding-left: 1.25rem;
-  font-size: 0.9375rem;
-  line-height: 1.3;
-}
-
-.laneOld {
-  color: #cdbcff;
-}
-
-.laneNew {
-  margin-top: 1.375rem;
-  color: var(--lime);
+  padding-block: 3rem 1.5rem;
 }
 
 .lane {
   position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 1.25rem;
 }
 
 .lane + .lane {
-  margin-top: 0.75rem;
+  margin-top: 0.875rem;
 }
 
-.chart[data-labels="false"] {
-  padding-block: 1.25rem 2rem;
+/* The playhead and the year lines pass behind the names, not through them. */
+.lane p {
+  --halo: 0 0 0.2em var(--abyss);
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin-left: 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-shadow: var(--halo), var(--halo), var(--halo), var(--halo), var(--halo), var(--halo);
+  pointer-events: none;
+}
+
+.lane[data-kind="old"] {
+  color: #cdbcff;
+  stroke: #a98bff;
+}
+
+.lane[data-kind="new"] {
+  color: var(--lime);
+  stroke: var(--lime);
+}
+
+.lane svg {
+  display: block;
+  width: 100%;
+  height: 3.5rem;
+  overflow: visible;
+}
+
+/* The years ahead are faint, the ones the playhead has passed are lit. */
+.lane path {
+  fill: none;
+  stroke-width: clamp(1.25px, 0.3vw, 3.5px);
+  opacity: 0.3;
+  vector-effect: non-scaling-stroke;
+}
+
+.lane .past {
+  opacity: 1;
+  clip-path: inset(0 calc((1 - var(--at)) * 100%) 0 0);
 }
 
 /* The two years the proposal gives for moving over. */
 .window {
   position: absolute;
-  inset-block: 0;
+  inset-block: 3rem 0;
   background: linear-gradient(180deg, transparent, rgb(143 255 8 / 16%));
 }
 
@@ -51,13 +73,80 @@
   background: rgb(255 255 255 / 34%);
 }
 
-.tick:last-child {
-  margin-left: -1px;
+.tick[data-event="true"] {
+  top: 3rem;
+  height: auto;
 }
 
-.tick[data-event="true"] {
+.head {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--at) * (100% - 2px));
+  width: 2px;
+  background: linear-gradient(180deg, #ffffff 40%, rgb(255 255 255 / 40%));
+}
+
+/* Hangs to the right of the line in the first year and to the left of it in the last, so it never leaves the chart. */
+.year {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  transform: translateX(calc(var(--at) * -100%));
+  transition: background-color 0.2s;
+}
+
+.year::before,
+.year::after {
+  content: "";
+  border: solid transparent;
+  border-width: 4px 5px 4px 0;
+  border-right-color: currentcolor;
+}
+
+.year::after {
+  rotate: 180deg;
+}
+
+/* A native slider lies over the whole chart. It is as much wider as its thumb, so the thumb's centre meets the years. */
+.range {
+  position: absolute;
+  inset: 0 -1.5rem;
+  width: calc(100% + 3rem);
   height: 100%;
-  background: rgb(255 255 255 / 34%);
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.range::-webkit-slider-thumb {
+  width: 3rem;
+  height: 10rem;
+}
+
+.range::-moz-range-thumb {
+  width: 3rem;
+  height: 10rem;
+}
+
+.chart:hover .year {
+  background: var(--lime);
+}
+
+.chart:has(:focus-visible) .year {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
 }
 
 /* Column widths follow the years: 2026, 2028, 2030, then 2035 against the right edge. */
@@ -68,8 +157,11 @@
 }
 
 .events li {
+  position: relative;
   padding: 1.25rem 1.5rem 0.5rem 1.25rem;
   border-left: 1px solid rgb(255 255 255 / 34%);
+  color: rgb(255 255 255 / 66%);
+  transition: color 0.3s;
 }
 
 .events li:last-child {
@@ -77,6 +169,30 @@
   border-right: 1px solid rgb(255 255 255 / 34%);
   border-left: 0;
   text-align: right;
+}
+
+.events li[data-current="true"] {
+  color: #ffffff;
+}
+
+/* The playhead carries on as a bright line down the current entry. */
+.events li::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -1px;
+  width: 2px;
+  background: #ffffff;
+  scale: 1 0;
+  transform-origin: top;
+  transition: scale 0.4s var(--ease);
+}
+
+.events li:last-child::after {
+  inset: 0 -1px 0 auto;
+}
+
+.events li[data-current="true"]::after {
+  scale: 1;
 }
 
 .when {
@@ -97,49 +213,27 @@
 }
 
 .text {
-  color: var(--on-dark-soft);
   line-height: 1.45;
   text-wrap: pretty;
 }
 
 @media (max-width: 61.99rem) {
-  .chart {
-    display: none;
-  }
-
   .events {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 1.5rem;
     border-top: 0;
   }
 
   .events li,
   .events li:last-child {
-    position: relative;
-    padding: 0 0 2rem 1.75rem;
-    border: 0;
+    padding: 0 0 0.25rem 1.25rem;
+    border-right: 0;
+    border-left: 1px solid rgb(255 255 255 / 34%);
     text-align: left;
   }
 
-  /* The rail follows the same story: solid, then breaking up, then over. */
-  .events li::before {
-    content: "";
-    position: absolute;
-    inset: 0.5rem auto -0.5rem 0;
-    width: 4px;
-    background: #a98bff;
-  }
-
-  .events li:nth-child(3)::before {
-    background: repeating-linear-gradient(180deg, #a98bff 0 5px, transparent 5px 11px);
-  }
-
-  .events li:last-child::before {
-    bottom: auto;
-    width: 14px;
-    height: 4px;
-  }
-
-  .events li:last-child {
-    padding-bottom: 0;
+  .events li:last-child::after {
+    inset: 0 auto 0 -1px;
   }
 }

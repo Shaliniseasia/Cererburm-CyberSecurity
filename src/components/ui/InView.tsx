@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { motionAllowed } from "@/lib/motion";
+import { arrival, motionAllowed } from "@/lib/motion";
 
 type Props = {
   children: ReactNode;
   className?: string;
-  margin?: string;
+  /** How far it has to come up into the screen before it counts as arrived. */
+  bottom?: string;
   /** Also plays for pictures that are on the screen when the page opens. The styles must then hide what is drawn in later. */
   always?: boolean;
 };
@@ -15,7 +16,7 @@ type Props = {
  * Marks its element with data-inview="false" while it waits below the screen and "true" once it arrives.
  * Without JavaScript, or with reduced motion, nothing waits: with `always` the mark is "still", otherwise there is none.
  */
-export function InView({ children, className, margin = "0px 0px -25% 0px", always = false }: Props) {
+export function InView({ children, className, bottom = "-25%", always = false }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -33,14 +34,14 @@ export function InView({ children, className, margin = "0px 0px -25% 0px", alway
         element.dataset.inview = "true";
         observer.disconnect();
       },
-      { rootMargin: margin },
+      { rootMargin: arrival(bottom) },
     );
     observer.observe(element);
     return () => {
       observer.disconnect();
       delete element.dataset.inview;
     };
-  }, [always, margin]);
+  }, [always, bottom]);
 
   return (
     <div ref={ref} className={className}>
